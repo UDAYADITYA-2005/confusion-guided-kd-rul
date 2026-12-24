@@ -1,6 +1,10 @@
-# Bearing life prediction and maintenance warnings
+# PrognosNet
 
-**A 5,765-parameter CNN reduced prediction error in the final ten minutes of bearing life by 43.5% on XJTU-SY and 33.0% on PRONOSTIA.** The improvement did not reliably translate into timely warnings. On PRONOSTIA, only 2 of 85 bearing–seed replays produced a first alert 5–20 minutes before failure.
+**Risk-aware deep learning for remaining useful life prediction**
+
+PrognosNet combines *prognostics* with *neural networks*. It uses vibration measurements to estimate how many minutes a bearing has left and tests whether those estimates give maintenance teams enough time to act.
+
+**A 5,765-parameter CNN reduced root mean squared error (RMSE) in the final ten minutes of bearing life by 43.5% on XJTU-SY and 33.0% on PRONOSTIA.** The improvement did not reliably translate into timely warnings. On PRONOSTIA, only 2 of 85 bearing–seed replays produced a first alert 5–20 minutes before failure.
 
 ![Final-ten-minute RMSE and first warning outcomes on XJTU-SY and PRONOSTIA](results/bearing-results.png)
 
@@ -44,8 +48,8 @@ If automatic loading fails, use **Add Input** for [XJTU-SY](https://www.kaggle.c
 Use Python 3.12 on Linux. The tests use synthetic inputs and require no GPU or bearing data.
 
 ```bash
-git clone https://github.com/UDAYADITYA-2005/confusion-guided-kd-rul.git
-cd confusion-guided-kd-rul
+git clone https://github.com/UDAYADITYA-2005/confusion-guided-kd-rul.git PrognosNet
+cd PrognosNet
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
