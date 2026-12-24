@@ -1,0 +1,66 @@
+{
+  "handle": "mohitshrama/xjtu-sy-bearing-dataset-22",
+  "reference": "https://github.com/jobinvargheset/pm04-tsfm-prognosis/blob/47739910551f235c1091e42b1dd4b37c7b27242f/results/final/data_manifest.json",
+  "bearings": {
+    "Bearing1_1": {
+      "records": 123,
+      "sha256": "02db4f2468f7523b2ff7058ad297039345644522af8a6cee1430e0c9e35766f1"
+    },
+    "Bearing1_2": {
+      "records": 161,
+      "sha256": "f04b120fc9c5372175f0469531b8685e3455efb15319b04a6bb4fbf94d87646b"
+    },
+    "Bearing1_3": {
+      "records": 158,
+      "sha256": "b014a423983c3af6a8db0d63bceb325686f89b1eaf17842448802fbd69f48be3"
+    },
+    "Bearing1_4": {
+      "records": 122,
+      "sha256": "73f86247bf992fb0c579208fcd0f5a4076cc27b6f6398b2ecbd82734910b0000"
+    },
+    "Bearing1_5": {
+      "records": 52,
+      "sha256": "d8c8ad5cbd324a138be7a2f5c60a5bcb5b3f0344f368985e1345f788b483bb9e"
+    },
+    "Bearing2_1": {
+      "records": 491,
+      "sha256": "f87fc60498b6e7599994647166d38cbc8e8c5f3b433bef5d52385b2f207d425d"
+    },
+    "Bearing2_2": {
+      "records": 161,
+      "sha256": "ad1f63ce7f9e365325b963d8f4bb6d1a36f7e8f0e64d3c8e95fccd73db0856aa"
+    },
+    "Bearing2_3": {
+      "records": 533,
+      "sha256": "89cf4f00da3a7b18e8419a4074ca0efb64bd39576abbb97f78c7da9e548d61cb"
+    },
+    "Bearing2_4": {
+      "records": 42,
+      "sha256": "e2b168be21e96476aec8aaa802d5af2daf7aecb532104c7fbcc9d0703096aeeb"
+    },
+    "Bearing2_5": {
+      "records": 339,
+      "sha256": "37bfa88ca5847f80376da391423d02cee88cf2defa72542f17ffef962fcfcc3d"
+    },
+    "Bearing3_1": {
+      "records": 2538,
+      "sha256": "f1bd8362073dc99865f752d7c631701ee18b3e89a1e087b753f821dfa885442f"
+    },
+    "Bearing3_2": {
+      "records": 2496,
+      "sha256": "6984fce02b3b625e7a059c82af5471eb6e79e911119ffc4a4f8d2f127700f1c4"
+    },
+    "Bearing3_3": {
+      "records": 371,
+      "sha256": "6bed76fd6c98c163d6076af74c9b225d6bce3dbde44cfbff492e0ecf2e29e80b"
+    },
+    "Bearing3_4": {
+      "records": 1515,
+      "sha256": "75721e86f60f08b68d300d54d4f96f4033f1497545485a610f094bb9ce30bc6e"
+    },
+    "Bearing3_5": {
+      "records": 114,
+      "sha256": "9d3e5c6e4981f99f8d9816fe5a6daf2522c748273212a09a642cddbdda3b4cb6"
+    }
+  }
+}

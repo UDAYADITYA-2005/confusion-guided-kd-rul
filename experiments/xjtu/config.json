@@ -1,0 +1,103 @@
+{
+  "seed": 99,
+  "split_seed": 42,
+  "fraction": 0.9,
+  "window": 30,
+  "cap": 130,
+  "device": "cpu",
+  "threads": 1,
+  "teachers": 3,
+  "k": 2,
+  "teacher_epochs": 18,
+  "epochs": 15,
+  "batch": 256,
+  "eval_batch": 256,
+  "hidden": 8,
+  "layers": 1,
+  "student_width": 16,
+  "kernel": 3,
+  "stride": 2,
+  "branches": [
+    [
+      3,
+      4
+    ],
+    [
+      5,
+      2
+    ],
+    [
+      7,
+      1
+    ]
+  ],
+  "dropout": 0.1,
+  "teacher_lr": 0.003,
+  "teacher_decay": 0.01,
+  "diversity": 0.5,
+  "lr": 0.001,
+  "min_lr": 1e-05,
+  "decay": 1e-05,
+  "clip": 1.0,
+  "temperature": 0.05,
+  "scale": 0.3,
+  "eps": 1e-06,
+  "std_floor": 0.1,
+  "spread": 0.01,
+  "sikd_schedule": [
+    [
+      0.0,
+      0.1,
+      0.3,
+      0.6
+    ],
+    [
+      0.4,
+      0.1,
+      0.3,
+      0.6
+    ],
+    [
+      0.8,
+      0.3,
+      0.7,
+      0.0
+    ],
+    [
+      1.0,
+      1.0,
+      0.0,
+      0.0
+    ]
+  ],
+  "rl_schedule": [
+    [
+      0.0,
+      0.0,
+      0.5,
+      0.5
+    ],
+    [
+      1.0,
+      0.5,
+      0.5,
+      0.0
+    ]
+  ],
+  "q_width": 64,
+  "q_lr": 0.0001,
+  "gamma": 0.9,
+  "retention": 0.999,
+  "replay": 10000,
+  "replay_batch": 32,
+  "explore": 0.3,
+  "explore_min": 0.05,
+  "explore_decay": 0.003,
+  "reward_scale": 4.0,
+  "teacher_dropout": 0.0,
+  "risk_cycles": 10.0,
+  "risk_bins": 13,
+  "risk_prior": 32.0,
+  "imitation": 1.0,
+  "late_penalty": 0.3
+}
