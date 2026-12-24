@@ -1,0 +1,14 @@
+__pycache__/
+*.egg-info/
+.venv/
+data/
+runs/
+.ruff_cache/
+.pytest_cache/
+*.pt
+
+# Local evidence and checkpoints
+*-evidence.zip
+*-results/
+*.pth
+.ipynb_checkpoints/
