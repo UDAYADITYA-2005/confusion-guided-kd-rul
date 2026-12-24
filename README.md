@@ -1,127 +1,64 @@
-**Confusion-Guided Knowledge Distillation for Remaining Useful Life (RUL) Prediction**
+# Bearing life prediction and maintenance warnings
 
----
+**A 5,765-parameter CNN reduced prediction error in the final ten minutes of bearing life by 43.5% on XJTU-SY and 33.0% on PRONOSTIA.** The improvement did not reliably translate into timely warnings. On PRONOSTIA, only 2 of 85 bearing–seed replays produced a first alert 5–20 minutes before failure.
 
-## Project Overview
+![Final-ten-minute RMSE and first warning outcomes on XJTU-SY and PRONOSTIA](results/bearing-results.png)
 
-This project focuses on predicting the **Remaining Useful Life (RUL)** of machinery using deep learning, enhanced by **knowledge distillation (KD)**.
+## Results at a glance
 
-### Core Idea
+| Dataset | Bearings | Final 10 min RMSE | Overall capped RMSE | Large overestimates near failure |
+|---|---:|---:|---:|---:|
+| XJTU-SY | 15 | 64.49 → **36.44 min** | 51.79 → 45.36 min | 94.18% → 56.61% |
+| PRONOSTIA | 17 | 92.10 → **61.71 min** | 62.03 → 59.44 min | 99.36% → 90.28% |
 
-The system uses a **teacher–student framework**:
+Arrows compare the original near-failure supervised CNN with the same architecture using relative features and balanced training weights. A large overestimate means predicting more than ten extra minutes of life when ten or fewer remain. The chart uses a first alert at predicted life ≤10 minutes. Each bearing contributes five replays, one per training seed.
 
-* A **teacher model** (larger and more accurate) is trained on the dataset
-* A **student model** (lighter and faster) learns from both:
+**The main limitation is timing.** On PRONOSTIA, even the revised model predicted far too much remaining life in 90.28% of near-failure forecasts. The model missed the study’s joint validation criterion. A follow-up tested four failure horizons, a temporal consistency penalty and a one-minute confirmation rule. Neither the revised CNN nor the full multi-horizon model produced a timely persistent warning on PRONOSTIA.
 
-  * Ground truth labels
-  * The teacher’s outputs
+[Results, confidence intervals and ablations](results/README.md) · [Warning policy comparisons](results/warnings/means.csv) · [Validation protocol](experiments/pronostia/PROTOCOL.md)
 
-The key contribution is **confusion-guided distillation**, where the student model also learns from the teacher’s uncertainty patterns, improving its ability to generalize.
+## How the model works
 
-### Objective
+The project began with confusion-guided knowledge distillation for remaining useful life (RUL). On XJTU-SY, the supervised baseline achieved lower near-failure RMSE than bounded distillation. The bearing study therefore focused on two changes to supervised learning.
 
-* Maintain high prediction accuracy
-* Reduce model complexity
-* Enable efficient deployment in real-world systems
+1. **Normalize each bearing to its starting condition.** Extract seven vibration statistics on each of two axes. Center and scale using the first 20 minutes, apply an inverse hyperbolic sine transform, then standardize using training bearings only.
+2. **Give the last ten minutes more weight.** Assign 20% of total training weight to those windows. Retain the original asymmetric error and additional near-failure overprediction penalty.
 
----
+The [multi-scale CNN](src/rul/models.py) uses a trailing 30-minute history and a 130-minute RUL cap. Each study holds out one operating condition at a time and trains from scratch on the other conditions with separate validation bearings. XJTU-SY informed model selection. PRONOSTIA tested the recipe on a second rig with new fits. The subsequent warning study used both datasets again.
 
-## How It Works
+## Run on Kaggle
 
-1. **Data Preparation**
+Import a notebook into a fresh Kaggle session, enable a GPU and Internet, then select **Save Version → Save & Run All**. Each notebook contains its source and loads the dataset through KaggleHub. The notebooks can run independently.
 
-   * Load and preprocess time-series sensor data
-   * Normalize features and generate RUL labels
+| Research question | Notebook | Details |
+|---|---|---|
+| How does supervision compare with distillation? | [XJTU-SY baselines](experiments/xjtu/XJTU_GPU.ipynb) | [Guide](experiments/xjtu/README.md) |
+| Which feature and loss changes helped? | [XJTU-SY factorial study](experiments/xjtu/XJTU_V2_GPU.ipynb) | [Design](experiments/xjtu/V2.md) |
+| Does the revised CNN work on a second rig? | [PRONOSTIA](experiments/pronostia/PRONOSTIA_GPU.ipynb) | [Guide](experiments/pronostia/README.md) |
+| Do failure probabilities improve warning timing? | [Both rigs](experiments/horizons/HORIZONS_GPU.ipynb) | [Protocol](experiments/horizons/PROTOCOL.md) |
 
-2. **Teacher Training**
+If automatic loading fails, use **Add Input** for [XJTU-SY](https://www.kaggle.com/datasets/mohitshrama/xjtu-sy-bearing-dataset-22) or [PRONOSTIA](https://www.kaggle.com/datasets/alanhabrony/ieee-phm-2012-data-challenge). Keep the evidence ZIP from each completed run for [verification](results/README.md#reproduce-the-tables). Raw recordings, training archives and model weights are excluded from this repository.
 
-   * Train a high-capacity model on the dataset
+## Test locally
 
-3. **Student Training with Distillation**
-
-   * Train a smaller model using:
-
-     * True labels
-     * Teacher predictions
-     * Confusion-based guidance
-
-4. **Evaluation**
-
-   * Measure performance using metrics like RMSE
-
----
-
-## How to Run Locally
-
-### 1. Clone the Repository
+Use Python 3.12 on Linux. The tests use synthetic inputs and require no GPU or bearing data.
 
 ```bash
-git clone <your-repo-url>
+git clone https://github.com/UDAYADITYA-2005/confusion-guided-kd-rul.git
 cd confusion-guided-kd-rul
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+python -m pip install -e .
+python -m unittest discover -s tests -v
+python results/plot.py
 ```
 
----
+The bearing studies use `src/rul/` and `experiments/`. The top-level Python scripts belong to the original engine experiments. The reported bearing metrics come from the notebooks above.
 
-### 2. Create a Virtual Environment
+## Data and scope
 
-```bash
-python -m venv venv
-```
+- [Wang et al., XJTU-SY bearing datasets](https://github.com/WangBiaoXJTU/xjtu-sy-bearing-datasets) · [Associated paper](https://doi.org/10.1109/TR.2018.2882682)
+- Nectoux et al., *PRONOSTIA: An experimental platform for bearings accelerated degradation tests*, IEEE PHM 2012 · [Data and fingerprint references](experiments/pronostia/PROTOCOL.md)
 
-Activate it:
-
-* Windows:
-
-```bash
-venv\Scripts\activate
-```
-
-* macOS/Linux:
-
-```bash
-source venv/bin/activate
-```
-
----
-
-### 3. Install Dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
----
-
-### 4. Prepare the Dataset
-
-* Download the dataset (e.g., NASA CMAPSS)
-* Place it inside a `data/` directory in the project root
-
-Example:
-
-```
-data/
-├── train_FD001.txt
-├── test_FD001.txt
-└── RUL_FD001.txt
-```
-
----
-
-### 5. Train the Model
-
-```bash
-python train.py
-```
-
----
-
-### 6. Evaluate the Model
-
-```bash
-python test.py
-```
-
----
-
-If you want a version that exactly mirrors your actual file names and scripts (instead of this generalized structure), I can refine it precisely to your repo.
+These are accelerated run-to-failure experiments on 32 bearings. The warning window is an illustrative research criterion. Field safety and maintenance savings remain unverified.
