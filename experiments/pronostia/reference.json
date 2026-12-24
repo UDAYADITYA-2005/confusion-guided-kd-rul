@@ -1,0 +1,90 @@
+{
+  "bearings": {
+    "Bearing1_1": {
+      "count": 2803,
+      "folder": "Learning_set",
+      "sha256": "280fa112cfe962d031aa39fbd8cdab7792ab5eb0e963cace2f1559ad1fdb490a"
+    },
+    "Bearing1_2": {
+      "count": 871,
+      "folder": "Learning_set",
+      "sha256": "369b311abd7e52689cc20a7ee66c4aa2366ee3109ceaf6cabaecfa689db02eb3"
+    },
+    "Bearing1_3": {
+      "count": 2375,
+      "folder": "Full_Test_Set",
+      "sha256": "323e646aec6661c94a0c4c8bf805485b1d819f38f8f00916c734d0d3a9be8ae0"
+    },
+    "Bearing1_4": {
+      "count": 1428,
+      "folder": "Full_Test_Set",
+      "sha256": "72bdb7bc78d85f0a8c3c42ec1e8a1b39cc7262ce0f0406773e41b1e93deab71e"
+    },
+    "Bearing1_5": {
+      "count": 2463,
+      "folder": "Full_Test_Set",
+      "sha256": "b9fd7def489062596212f8e3690ebf64c0f126c4c0876291c83c940b418a9a6d"
+    },
+    "Bearing1_6": {
+      "count": 2448,
+      "folder": "Full_Test_Set",
+      "sha256": "564de261226c5278f0424f6737a70fb6e1beca51f462d1b2f63663ac0fda73e8"
+    },
+    "Bearing1_7": {
+      "count": 2259,
+      "folder": "Full_Test_Set",
+      "sha256": "723b4391f7480887b2777e6b8fb8ead3988e51aae5a1989064941509ea8ad05d"
+    },
+    "Bearing2_1": {
+      "count": 911,
+      "folder": "Learning_set",
+      "sha256": "139822c84ef877ad79d93a2a047299aac8e4a8748998edcc98633ba5ef5ae83d"
+    },
+    "Bearing2_2": {
+      "count": 797,
+      "folder": "Learning_set",
+      "sha256": "31ca7de8163841efc2e97b3482d8fb44a91e4bf3326f55d2408b3d0fbab09f87"
+    },
+    "Bearing2_3": {
+      "count": 1955,
+      "folder": "Full_Test_Set",
+      "sha256": "98eb092aa6c71ea8bef106959815ef46201dab9c830ab389a951188b34cb076e"
+    },
+    "Bearing2_4": {
+      "count": 751,
+      "folder": "Full_Test_Set",
+      "sha256": "bccb04c7f1bfc0243079b8f575a0cc4095f13950df0c410006a7e917446166c6"
+    },
+    "Bearing2_5": {
+      "count": 2311,
+      "folder": "Full_Test_Set",
+      "sha256": "2f595a66de1097ea4c332731f4fcffd513531493f37e1b2c0475bc885c221519"
+    },
+    "Bearing2_6": {
+      "count": 701,
+      "folder": "Full_Test_Set",
+      "sha256": "6780dca93e6cc56de676ce2add11ac8854270cdc806b47238a118d1483cd86fb"
+    },
+    "Bearing2_7": {
+      "count": 230,
+      "folder": "Full_Test_Set",
+      "sha256": "039f17be7a4e8303fcba120666e34eb47a6edf0b1a05ca4a63c4eda5e9757a8b"
+    },
+    "Bearing3_1": {
+      "count": 515,
+      "folder": "Learning_set",
+      "sha256": "2d68100767abcdbaaeae7dad8bb340f0362721721b78a88db6b9493fb7dd8321"
+    },
+    "Bearing3_2": {
+      "count": 1637,
+      "folder": "Learning_set",
+      "sha256": "57f6c416993b3aaeba3242b377d1be01115aba8ee0811180b61a45db5b94fa57"
+    },
+    "Bearing3_3": {
+      "count": 434,
+      "folder": "Full_Test_Set",
+      "sha256": "132b915e760393dfe02d5f21f99d6da1880b07576869eefa56437051d349036b"
+    }
+  },
+  "handle": "alanhabrony/ieee-phm-2012-data-challenge"
+}
